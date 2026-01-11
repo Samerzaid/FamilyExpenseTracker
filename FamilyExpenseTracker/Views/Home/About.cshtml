@@ -1,0 +1,119 @@
+﻿﻿@{
+ViewData["Title"] = "About";
+}
+
+<style>
+    body {
+        background-color: #f8f9fc;
+    }
+
+    .page-wrapper {
+        max-width: 1000px;
+        margin: 40px auto;
+    }
+
+    .card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.06);
+        background: #fff;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg,#20c997,#0d6efd);
+        color: #fff;
+        border-radius: 12px 12px 0 0;
+        padding: 1.5rem;
+    }
+
+        .card-header h2 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+    .lead {
+        color: #111827;
+        opacity: .95;
+    }
+
+    .feature {
+        display: flex;
+        gap: .75rem;
+        align-items: flex-start;
+        padding: .6rem .8rem;
+        border-radius: 10px;
+        background: #f8fafc;
+    }
+
+    .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #0d6efd;
+    }
+
+    .muted {
+        color: #6b7280;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 10px 22px;
+        font-weight: 500;
+    }
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="page-wrapper">
+    <div class="card">
+        <div class="card-header d-flex align-items-center">
+            <i class="bi bi-info-circle me-2"></i>
+            <h2 class="mb-0">About CoupleExpenseTracker</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <p class="lead">
+                CoupleExpenseTracker is a lightweight web app that helps couples record daily expenses, share a household,
+                and see clear insights about monthly spending—without complexity.
+            </p>
+
+            <h5 class="mb-2">Our mission</h5>
+            <p class="muted">
+                Make shared finances simple and transparent, so couples can focus on life—not spreadsheets.
+            </p>
+
+            <h5 class="mt-4 mb-2">How it works</h5>
+            <div class="feature mb-2">
+                <div class="icon"><i class="bi bi-person-plus"></i></div>
+                <div><strong>Create two accounts.</strong><br /><span class="muted">One for you and one for your spouse.</span></div>
+            </div>
+            <div class="feature mb-2">
+                <div class="icon"><i class="bi bi-house-heart"></i></div>
+                <div><strong>Link using a household code.</strong><br /><span class="muted">Share a short code so both accounts see the same data.</span></div>
+            </div>
+            <div class="feature mb-2">
+                <div class="icon"><i class="bi bi-wallet2"></i></div>
+                <div><strong>Add expenses in seconds.</strong><br /><span class="muted">Title, amount, date, person, category, notes.</span></div>
+            </div>
+            <div class="feature">
+                <div class="icon"><i class="bi bi-bar-chart-line"></i></div>
+                <div><strong>View monthly trends.</strong><br /><span class="muted">Totals per person and top categories—clear and useful.</span></div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <a class="btn btn-primary" asp-controller="Expenses" asp-action="Index">
+                    <i class="bi bi-wallet2 me-1"></i> Go to Expenses
+                </a>
+                <a class="btn btn-outline-primary" asp-controller="Household" asp-action="Manage">
+                    <i class="bi bi-house-heart me-1"></i> Manage Household
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

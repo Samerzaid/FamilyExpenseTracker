@@ -1,0 +1,131 @@
+﻿﻿@{
+ViewData["Title"] = "Privacy Policy";
+}
+
+<style>
+    body {
+        background-color: #f8f9fc;
+    }
+
+    .page-wrapper {
+        max-width: 900px;
+        margin: 40px auto;
+    }
+
+    .card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.06);
+        background: #fff;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg,#20c997,#0d6efd);
+        color: #fff;
+        border-radius: 12px 12px 0 0;
+        padding: 1.5rem;
+    }
+
+        .card-header h2 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+    .section-title {
+        font-weight: 600;
+        margin-top: 1rem;
+    }
+
+    .muted {
+        color: #6b7280;
+    }
+
+    .pill {
+        display: inline-block;
+        padding: .25rem .6rem;
+        border-radius: 9999px;
+        background: #eef2ff;
+        color: #0d6efd;
+        font-weight: 600;
+        font-size: .85rem;
+    }
+
+    .list-clean {
+        margin: 0;
+        padding-left: 1.2rem;
+    }
+
+        .list-clean li {
+            margin-bottom: .35rem;
+        }
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="page-wrapper">
+    <div class="card">
+        <div class="card-header d-flex align-items-center">
+            <i class="bi bi-shield-lock me-2"></i>
+            <h2 class="mb-0">Privacy Policy</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <p class="muted mb-2">
+                Last updated: @DateTime.UtcNow.ToString("yyyy-MM-dd") (UTC)
+            </p>
+
+            <p>
+                We care about your privacy. This page explains what data CoupleExpenseTracker collects,
+                how we use it, and your choices. If you have any questions, contact us via the support email in the app.
+            </p>
+
+            <h5 class="section-title"><i class="bi bi-people me-1 text-success"></i> What we collect</h5>
+            <ul class="list-clean">
+                <li>Account data: email address (used for sign-in and account recovery).</li>
+                <li>Household data: a short household code to link two accounts.</li>
+                <li>Expense data: title, amount, date, person, category, and optional notes.</li>
+                <li>Technical data: basic logs for performance and security.</li>
+            </ul>
+
+            <h5 class="section-title"><i class="bi bi-gear me-1 text-primary"></i> How we use your data</h5>
+            <ul class="list-clean">
+                <li>To provide the core features (record and display shared expenses).</li>
+                <li>To keep your account secure and improve reliability.</li>
+                <li>To offer basic analytics like monthly totals and category insights.</li>
+            </ul>
+
+            <h5 class="section-title"><i class="bi bi-lock me-1 text-dark"></i> Data sharing</h5>
+            <p>
+                We do <strong>not</strong> sell your personal data. Your expenses are visible only to members
+                of the same <span class="pill">Household</span>. Service providers used for hosting or email (if enabled)
+                may process data under our instructions and applicable agreements.
+            </p>
+
+            <h5 class="section-title"><i class="bi bi-shield-check me-1 text-success"></i> Security</h5>
+            <p>
+                We rely on ASP.NET Core Identity and SQL Server for authentication and storage.
+                Use a strong, unique password and keep your account credentials private.
+            </p>
+
+            <h5 class="section-title"><i class="bi bi-arrow-repeat me-1 text-info"></i> Data retention</h5>
+            <p>
+                We retain expense and account data while your account is active. You can delete individual expenses at any time.
+                If you need your account removed, contact support and we will delete your account and associated data where feasible.
+            </p>
+
+            <h5 class="section-title"><i class="bi bi-person-check me-1 text-warning"></i> Your choices</h5>
+            <ul class="list-clean">
+                <li>Access & correction: edit your account email via the account pages (if enabled).</li>
+                <li>Export: contact support if you need an export of your expenses.</li>
+                <li>Deletion: you may delete expenses; for account removal, contact support.</li>
+            </ul>
+
+            <h5 class="section-title"><i class="bi bi-envelope-paper me-1 text-primary"></i> Contact</h5>
+            <p class="mb-0">
+                For privacy questions, email our support team at <em>support@gmail.com</em>.
+                We’ll respond as soon as possible.
+            </p>
+        </div>
+    </div>
+</div>

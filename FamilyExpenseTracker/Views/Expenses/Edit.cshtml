@@ -1,0 +1,145 @@
+﻿﻿
+@model FamilyExpenseTracker.Models.Expense
+@{
+    ViewData["Title"] = "Edit Expense";
+}
+
+<!-- Elegant Styles (same vibe as Create) -->
+<style>
+    body {
+        background-color: #f8f9fc;
+    }
+
+    .expense-wrapper {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .expense-card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.05);
+        background: #fff;
+    }
+
+        .expense-card .card-header {
+            background: linear-gradient(135deg, #20c997, #0d6efd);
+            color: #fff;
+            border-radius: 12px 12px 0 0;
+            padding: 1.5rem;
+        }
+
+            .expense-card .card-header h2 {
+                font-weight: 600;
+                letter-spacing: .5px;
+            }
+
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        border-color: #d1d5db;
+        box-shadow: none;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.15rem rgba(13,110,253,.25);
+        }
+
+    .btn-primary, .btn-light, .btn-danger {
+        border-radius: 8px;
+        padding: 10px 22px;
+        font-weight: 500;
+    }
+
+    .icon-header {
+        font-size: 1.6rem;
+        opacity: .9;
+        margin-right: 8px;
+    }
+
+    .form-text-muted {
+        font-size: .85rem;
+        color: #6b7280;
+    }
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="expense-wrapper">
+    <div class="card expense-card mt-4">
+        <div class="card-header d-flex align-items-center">
+            <i class="bi bi-pencil-square icon-header"></i>
+            <h2 class="mb-0">Edit Expense</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post" class="row g-4">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label">Title</label>
+                    <input asp-for="Title" class="form-control" placeholder="e.g. Grocery shopping" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="Amount" class="form-label">Amount</label>
+                    <input asp-for="Amount" class="form-control" placeholder="0.00" />
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="Date" class="form-label">Date</label>
+                    <input asp-for="Date" class="form-control" type="date" />
+                    <span asp-validation-for="Date" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Person" class="form-label">Person</label>
+                    <select asp-for="Person" class="form-select" asp-items="Html.GetEnumSelectList<Person>()"></select>
+                    <span asp-validation-for="Person" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Category" class="form-label">Category</label>
+                    <select asp-for="Category" class="form-select" asp-items="Html.GetEnumSelectList<Category>()"></select>
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Notes" class="form-label">Notes</label>
+                    <input asp-for="Notes" class="form-control" placeholder="Optional note..." />
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 d-flex justify-content-between align-items-center mt-3">
+                    <a asp-action="Index" class="btn btn-light">
+                        <i class="bi bi-arrow-left-short me-1"></i> Back to List
+                    </a>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                            <i class="bi bi-trash3 me-1"></i> Delete
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <p class="form-text-muted mt-4 mb-0">
+                Tip: Keep titles short and use categories consistently for better reports.
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

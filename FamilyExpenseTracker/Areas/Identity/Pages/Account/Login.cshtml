@@ -1,0 +1,102 @@
+﻿﻿
+@page
+@model FamilyExpenseTracker.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<style>
+    body {
+        background-color: #f8f9fc;
+    }
+
+    .auth-wrapper {
+        max-width: 520px;
+        margin: 40px auto;
+    }
+
+    .auth-card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.05);
+        background: #fff;
+    }
+
+        .auth-card .card-header {
+            background: linear-gradient(135deg,#20c997,#0d6efd);
+            color: #fff;
+            border-radius: 12px 12px 0 0;
+            padding: 1.5rem;
+        }
+
+            .auth-card .card-header h2 {
+                margin: 0;
+                font-weight: 600;
+                letter-spacing: .5px;
+            }
+
+    .icon-header {
+        font-size: 1.6rem;
+        opacity: .9;
+        margin-right: 8px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 10px 22px;
+        font-weight: 500;
+    }
+
+    .footer-links {
+        font-size: .9rem;
+        text-align: center;
+        margin-top: 10px;
+    }
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <div class="card-header d-flex align-items-center">
+            <i class="bi bi-box-arrow-in-right icon-header"></i>
+            <h2 class="mb-0">Sign in</h2>
+        </div>
+        <div class="card-body p-4">
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label">Email</label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label">Password</label>
+                    <input asp-for="Input.Password" class="form-control" type="password" autocomplete="current-password" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input asp-for="Input.RememberMe" class="form-check-input" />
+                    <label asp-for="Input.RememberMe" class="form-check-label">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Sign in</button>
+            </form>
+
+            <div class="footer-links">
+                <a asp-page="./ForgotPassword">Forgot your password?</a> ·
+                <a asp-page="./Register">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

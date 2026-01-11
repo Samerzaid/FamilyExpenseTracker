@@ -1,0 +1,121 @@
+﻿﻿@{
+ViewData["Title"] = "Terms of Service";
+}
+
+<style>
+    body {
+        background-color: #f8f9fc;
+    }
+
+    .page-wrapper {
+        max-width: 900px;
+        margin: 40px auto;
+    }
+
+    .card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.06);
+        background: #fff;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg,#20c997,#0d6efd);
+        color: #fff;
+        border-radius: 12px 12px 0 0;
+        padding: 1.5rem;
+    }
+
+        .card-header h2 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+    .section-title {
+        font-weight: 600;
+        margin-top: 1rem;
+    }
+
+    .muted {
+        color: #6b7280;
+    }
+
+    .list-clean {
+        margin: 0;
+        padding-left: 1.2rem;
+    }
+
+        .list-clean li {
+            margin-bottom: .35rem;
+        }
+
+    .pill {
+        display: inline-block;
+        padding: .2rem .5rem;
+        border-radius: 9999px;
+        background: #eef2ff;
+        color: #0d6efd;
+        font-weight: 600;
+        font-size: .8rem;
+    }
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="page-wrapper">
+    <div class="card">
+        <div class="card-header d-flex align-items-center">
+            <i class="bi bi-file-earmark-text me-2"></i>
+            <h2 class="mb-0">Terms of Service</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <p class="muted mb-2">Last updated: @DateTime.UtcNow.ToString("yyyy-MM-dd") (UTC)</p>
+
+            <h5 class="section-title">1. Acceptance of Terms</h5>
+            <p>By using CoupleExpenseTracker (“Service”), you agree to these Terms. If you do not agree, do not use the Service.</p>
+
+            <h5 class="section-title">2. Accounts</h5>
+            <ul class="list-clean">
+                <li>You must provide a valid email and a secure password.</li>
+                <li>You are responsible for all activity under your account.</li>
+                <li>Use is intended for personal, non-commercial household budgeting.</li>
+            </ul>
+
+            <h5 class="section-title">3. Household & Shared Data</h5>
+            <p>Expenses are visible to members of the same <span class="pill">Household</span>. Share your household code responsibly.</p>
+
+            <h5 class="section-title">4. Acceptable Use</h5>
+            <ul class="list-clean">
+                <li>Do not abuse, disrupt, or attempt to compromise the Service.</li>
+                <li>Do not upload unlawful or misleading content.</li>
+                <li>Respect other users’ privacy and data.</li>
+            </ul>
+
+            <h5 class="section-title">5. Privacy</h5>
+            <p>See our <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a> for how we collect and use data.</p>
+
+            <h5 class="section-title">6. Availability & Changes</h5>
+            <p>We may modify or discontinue features at any time. We strive for high availability but provide no guarantee of uninterrupted access.</p>
+
+            <h5 class="section-title">7. Security</h5>
+            <p>We use ASP.NET Core Identity and SQL Server. You are responsible for maintaining the confidentiality of your credentials.</p>
+
+            <h5 class="section-title">8. Termination</h5>
+            <p>We may suspend or terminate accounts for violations of these Terms. You may stop using the Service at any time.</p>
+
+            <h5 class="section-title">9. Disclaimers</h5>
+            <p>The Service is provided “as is” without warranties of any kind, express or implied.</p>
+
+            <h5 class="section-title">10. Limitation of Liability</h5>
+            <p>To the maximum extent permitted by law, we are not liable for indirect, incidental, or consequential damages arising from your use of the Service.</p>
+
+            <h5 class="section-title">11. Governing Law</h5>
+            <p>These Terms are governed by the laws applicable in your jurisdiction. Any disputes will be handled by competent courts in that jurisdiction.</p>
+
+            <h5 class="section-title">12. Contact</h5>
+            <p>For questions about these Terms, contact support at <em>support@example.com</em>.</p>
+        </div>
+    </div>
+</div>

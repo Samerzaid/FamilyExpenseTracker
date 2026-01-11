@@ -1,0 +1,143 @@
+﻿﻿@{
+ViewData["Title"] = "Household";
+var code = (string)ViewBag.HouseholdId;
+var members = (IEnumerable<string>)ViewBag.Members;
+var msg = ViewBag.Msg as string;
+}
+
+<!-- Unified Elegant Style -->
+<style>
+    body {
+        background-color: #f8f9fc;
+    }
+
+    .household-wrapper {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .household-card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.05);
+        background: #fff;
+    }
+
+        .household-card .card-header {
+            background: linear-gradient(135deg, #20c997, #0d6efd);
+            color: #fff;
+            border-radius: 12px 12px 0 0;
+            padding: 1.5rem;
+        }
+
+            .household-card .card-header h2 {
+                font-weight: 600;
+                letter-spacing: .5px;
+            }
+
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 10px 22px;
+        font-weight: 500;
+    }
+
+    .icon-header {
+        font-size: 1.6rem;
+        opacity: .9;
+        margin-right: 8px;
+    }
+
+    .code-box {
+        font-size: 1.8rem;
+        font-weight: 600;
+        background: #f1f3f9;
+        padding: .75rem 1rem;
+        border-radius: 8px;
+        letter-spacing: 2px;
+        text-align: center;
+        display: inline-block;
+    }
+
+    .members-list {
+        list-style: none;
+        padding-left: 0;
+    }
+
+        .members-list li {
+            padding: .4rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+    .alert-success {
+        border-radius: 8px;
+        font-weight: 500;
+    }
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<div class="household-wrapper mt-4">
+
+    <div class="card household-card">
+        <div class="card-header d-flex align-items-center">
+            <i class="bi bi-house-heart icon-header"></i>
+            <h2 class="mb-0">Your Household</h2>
+        </div>
+
+        <div class="card-body p-4">
+            @if (!string.IsNullOrWhiteSpace(msg))
+            {
+                <div class="alert alert-success mb-4">
+                    <i class="bi bi-check-circle me-2"></i> @msg
+                </div>
+            }
+
+            <div class="mb-4">
+                <h5 class="fw-semibold">Household Code</h5>
+                <p class="code-box">@code</p>
+                <p class="text-muted mt-2 mb-3">
+                    Share this code with your spouse so they can join your household from the
+                    <strong>Join Household</strong> page.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a class="btn btn-outline-primary" asp-controller="Household" asp-action="Join">
+                        <i class="bi bi-person-plus me-1"></i> Join Household
+                    </a>
+                    <a class="btn btn-primary" asp-controller="Expenses" asp-action="Index">
+                        <i class="bi bi-wallet2 me-1"></i> Go to Expenses
+                    </a>
+                </div>
+            </div>
+
+            <hr />
+
+            <div>
+                <h5 class="fw-semibold mb-3">
+                    <i class="bi bi-people me-1"></i> Members
+                </h5>
+
+                @if (!members.Any())
+                {
+                    <p class="text-muted">No members yet.</p>
+                }
+                else
+                {
+                    <ul class="members-list mb-0">
+                        @foreach (var m in members)
+                        {
+                            <li>
+                                <i class="bi bi-person-circle me-2 text-primary"></i>@m
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>
